@@ -1,0 +1,27 @@
+model User {
+    id         String   @id @default(uuid())
+    firstname  String?
+    middlename String?
+    lastname   String?
+    email      String   @unique
+    contact    String?
+    password   String
+    role       UserRole @default(USER)
+
+    company_id String
+
+    company Company @relation("company_user", fields: [company_id], references: [id])
+
+    is_active  Boolean   @default(true)
+    is_deleted Boolean   @default(false)
+    deleted_at DateTime?
+    created_at DateTime  @default(now())
+    update_at  DateTime  @updatedAt
+
+    @@map("users")
+}
+
+enum UserRole {
+    USER
+    SUPERADMIN
+}

@@ -1,0 +1,13 @@
+model Company {
+    id         String @id @default(uuid())
+    trade_name String
+    address    String
+    email      String
+
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    users User[] @relation("company_user")
+
+    @@map("company")
+}
