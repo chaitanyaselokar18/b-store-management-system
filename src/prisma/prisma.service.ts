@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaClient } from '@prisma/client';
@@ -15,7 +14,6 @@ export class PrismaService
       connectionString: configService.getOrThrow<string>('DATABASE_URL'),
     });
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     const adapter = new PrismaPg(pool);
 
     super({

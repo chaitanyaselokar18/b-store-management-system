@@ -8,9 +8,9 @@ model User {
     password   String
     role       UserRole @default(USER)
 
-    company_id String
+    store_id String
 
-    company Company @relation("company_user", fields: [company_id], references: [id])
+    store Store @relation("store_user", fields: [store_id], references: [id])
 
     is_active  Boolean   @default(true)
     is_deleted Boolean   @default(false)

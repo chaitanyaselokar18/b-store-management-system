@@ -1,4 +1,4 @@
-model Company {
+model Store {
     id         String @id @default(uuid())
     trade_name String
     address    String
@@ -7,7 +7,7 @@ model Company {
     created_at DateTime @default(now())
     updated_at DateTime @updatedAt
 
-    users User[] @relation("company_user")
+    users User[] @relation("store_user")
 
-    @@map("company")
+    @@map("store")
 }
