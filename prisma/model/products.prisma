@@ -1,0 +1,22 @@
+model Products {
+    id                 String @id @default(uuid())
+    name               String
+    uom                String
+    price              Float
+    code_sku           String @unique
+    store_id           String
+    created_by_user_id String
+    updated_by_user_id String
+
+    store      Store @relation("store_products", fields: [store_id], references: [id])
+    created_by User  @relation("created_products", fields: [created_by_user_id], references: [id])
+    updated_by User  @relation("updated_products", fields: [updated_by_user_id], references: [id])
+
+    is_enabled Boolean   @default(true)
+    is_deleted Boolean   @default(false)
+    deleted_at DateTime?
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+
+    @@map("products")
+}

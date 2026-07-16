@@ -7,7 +7,8 @@ model Store {
     created_at DateTime @default(now())
     updated_at DateTime @updatedAt
 
-    users User[] @relation("store_user")
+    users    User[]     @relation("store_user")
+    products Products[] @relation("store_products")
 
     @@map("store")
 }
